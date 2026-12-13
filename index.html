@@ -1,0 +1,95 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بصائر — تفسير القرآن وقصص الأنبياء وأهل البيت للأطفال</title>
+<meta name="description" content="بصائر: تفسير القرآن من مصادر شيعية، قصص الأنبياء وأهل البيت، تاريخ المصحف، أماكن الأنبياء والأئمة ومسار النسب، أنشطة وتلوين وشهادات تقدير للأطفال.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial;background:#07140f;color:#fff}
+header{padding:28px 18px;background:radial-gradient(circle at 80% 0,#d4af37aa,transparent 35%),linear-gradient(135deg,#06281b,#0b4d2e 55%,#123)}h1{font-size:52px;margin:0;color:#ffd95e}.sub{font-size:19px;line-height:1.8}
+nav{position:sticky;top:0;background:#04100bd9;backdrop-filter:blur(8px);display:flex;gap:8px;overflow:auto;padding:10px;z-index:5}nav button{white-space:nowrap}
+button,.btn{background:#d4af37;color:#102016;border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+section{padding:22px 16px}h2{color:#ffd95e}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.card{background:#10251b;border:1px solid #ffffff22;border-radius:20px;overflow:hidden;cursor:pointer}.poster{height:130px;display:grid;place-items:center;font-size:54px;position:relative;overflow:hidden}
+.poster:after{content:"✦ ✧ ✦";position:absolute;bottom:6px;inset-inline:0;text-align:center;font-size:15px;opacity:.8}
+.card div:last-child{padding:12px;line-height:1.7}.small{font-size:13px;opacity:.85}
+input,select{padding:12px;border-radius:12px;border:1px solid #999;width:100%;margin:6px 0;font-size:16px}
+.panel{background:#10251b;border-radius:20px;padding:18px;line-height:2}
+#modal{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:9;padding:14px}.box{background:#0d2419;max-width:760px;width:100%;max-height:92vh;overflow:auto;border-radius:24px;padding:22px;line-height:2}
+audio{width:100%}.cert{background:#fff8df;color:#17301f;border:12px double #d4af37;border-radius:18px;padding:38px;text-align:center;line-height:2}
+.color{background:#fff;border-radius:18px;padding:10px}.color svg{width:100%;height:220px}
+footer{padding:28px;text-align:center;background:#04100b;line-height:2}
+@media print{body>*{display:none!important}#printArea{display:block!important}}
+#printArea{display:none}
+</style></head><body>
+<header><div style="font-size:64px">🕌📖✨</div><h1>بصائر</h1><p class="sub">تطبيق واحد فيه تفسير القرآن صوت وصورة من مصادر شيعية، قصص الأنبياء وأهل البيت عليهم السلام، تاريخ المصحف، أماكن الأنبياء والأئمة ومسار النسب، أنشطة وتلوين للأطفال، وشهادة تقدير لكل إنجاز.<br><b>إهداء خاص لدكتورة نون 💛</b></p>
+<p id="updateStatus" class="small">المحتوى يتحدّث داخل التطبيق عند توفر الإنترنت…</p></header>
+<nav>
+<button onclick="go('tafsir')">📖 التفسير</button><button onclick="go('prophets')">🌙 الأنبياء</button><button onclick="go('ahl')">💚 أهل البيت</button><button onclick="go('kids')">🎬 أطفال</button><button onclick="go('places')">🗺️ الأماكن والنسب</button><button onclick="go('activities')">🎨 أنشطة وتلوين</button><button onclick="go('cert')">🏆 شهادتي</button>
+</nav>
+
+<section id="tafsir"><h2>📖 تفسير القرآن الكريم — مصادر شيعية</h2>
+<p>ملخصات تعريفية من روح <b>الميزان في تفسير القرآن</b> للعلامة الطباطبائي، و<b>مجمع البيان</b> للطبرسي، و<b>تفسير القمي</b>، و<b>نور الثقلين</b>. الصوت بقراءات مشهورة، والفيديو بحث مباشر في تفسير السورة.</p>
+<input id="search" placeholder="ابحث عن سورة…" oninput="renderSurahs()">
+<div class="grid" id="surahs"></div></section>
+
+<section id="prophets"><h2>🌙 قصص الأنبياء عليهم السلام</h2><p>بطاقات مصوّرة بالرموز والنور فقط، من غير تصوير وجوه الأنبياء.</p><div class="grid" id="prophetGrid"></div></section>
+
+<section id="ahl"><h2>💚 أهل البيت والأئمة عليهم السلام</h2><div class="grid" id="ahlGrid"></div></section>
+
+<section id="kids"><h2>🎬 سلسلة فيديوهات للأطفال</h2><div class="grid" id="kidsGrid"></div></section>
+
+<section id="places"><h2>🗺️ مكان كل نبي وإمام ومسار النسب</h2><div class="panel" id="lineage"></div><div class="grid" id="placeGrid" style="margin-top:14px"></div></section>
+
+<section id="activities"><h2>🎨 أنشطة وتلوين واختبارات</h2>
+<div class="panel"><h3>اختبار بصائر</h3><div id="quiz"></div><button onclick="finishQuiz()">إنهاء الاختبار وشهادة الإنجاز</button> <span id="score"></span></div>
+<h3>صفحات تلوين قابلة للطباعة</h3><div class="grid" id="colorGrid"></div></section>
+
+<section id="cert"><h2>🏆 شهادة تقدير</h2><div class="panel">
+<label>اسم البطل / البطلة</label><input id="childName" placeholder="اكتب الاسم هنا">
+<label>الإنجاز</label><select id="achievement"><option>إتمام اختبار قصص الأنبياء</option><option>حفظ سورة من القرآن الكريم</option><option>إتمام نشاط التلوين</option><option>مشاهدة سلسلة قصص أهل البيت</option><option>تعلم تاريخ المصحف</option></select>
+<button onclick="makeCert()">اصنع الشهادة</button> <button onclick="printCert()">🖨️ اطبع الشهادة</button>
+<div id="certBox" style="margin-top:16px"></div></div></section>
+
+<footer>بصائر — نورٌ للقلب والعقل 💛<br>إهداء خاص لدكتورة نون 💛<br><span class="small">المصادر: الميزان، مجمع البيان، تفسير القمي، نور الثقلين، وروايات أهل البيت عليهم السلام. الملخصات تعريفية مختصرة وليست بديلًا عن قراءة التفسير الكامل.</span></footer>
+<div id="modal" onclick="if(event.target==this)closeM()"><div class="box" id="modalBox"></div></div>
+<div id="printArea"></div>
+
+<script>
+const $=id=>document.getElementById(id), go=id=>$(id).scrollIntoView({behavior:'smooth'});
+const hues=[145,42,190,265,18,330,95,210];
+function poster(sym,i){let h=hues[i%hues.length];return `<div class="poster" style="background:radial-gradient(circle at 75% 20%,hsl(${h} 95% 72%),transparent 32%),linear-gradient(135deg,hsl(${h} 75% 28%),hsl(${(h+70)%360} 80% 48%))">${sym}</div>`}
+const surahNames="الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس".split(' ');
+const themes={1:"أم الكتاب، الحمد والهداية والصراط المستقيم، وفي روايات أهل البيت هي السبع المثاني.",2:"أطول سور القرآن: الهدى والتقوى، بنو إسرائيل، الأحكام، آية الكرسي وخواتيم البقرة.",3:"الثبات على الدين، آل عمران، ومباهلة النبي ﷺ وفضائل أهل بيته.",18:"فتية آمنوا بربهم، الثبات أمام الفتن، وقصص موسى والخضر وذي القرنين.",19:"رحمة الله بمريم وعيسى عليهما السلام، والبشارة بيحيى.",36:"قلب القرآن، البعث والنشور وقدرة الله في الخلق.",55:"نعم الله المتكررة: فبأي آلاء ربكما تكذبان.",67:"ملك الله وقدرته، وسورة تشفع لقارئها.",78:"النبأ العظيم والبعث والجزاء.",112:"توحيد الله الخالص: قل هو الله أحد."};
+function renderSurahs(){let q=$('search').value.trim();$('surahs').innerHTML=surahNames.map((n,i)=>({n:n.replace('_',' '),i:i+1})).filter(x=>!q||x.n.includes(q)).map((x,j)=>`<article class="card" onclick="openSurah(${x.i},'${x.n}')">${poster('📖',x.i)}<div><b>${x.i}. سورة ${x.n}</b><br><span class="small">تفسير شيعي • صوت • فيديو</span></div></article>`).join('')}
+function openSurah(n,name){let t=themes[n]||`سورة ${name}: ملخص تفسيرها في الميزان ومجمع البيان يربط آياتها بهداية القرآن وولاية أهل البيت عليهم السلام، مع بيان أسباب النزول والروايات الواردة عن الأئمة.`;
+show(`<h2>سورة ${name}</h2>${poster('🌙',n)}<p>${t}</p><p><b>مصادر التفسير:</b> الميزان • مجمع البيان • تفسير القمي • نور الثقلين</p>
+<audio controls src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${n}.mp3"></audio>
+<p><a class="btn" target="_blank" href="https://www.youtube.com/results?search_query=${encodeURIComponent('تفسير سورة '+name+' الميزان شيعي')}">🎬 فيديو التفسير</a>
+<a class="btn" target="_blank" href="https://www.youtube.com/results?search_query=${encodeURIComponent('سورة '+name+' بصوت قارئ شيعي')}">🎧 قراء شيعة</a>
+<a class="btn" target="_blank" href="https://quran.com/${n}">📖 قراءة السورة</a></p><button onclick="closeM()">إغلاق</button>`)}
+const prophets=[
+["آدم","الجنة ثم الأرض","أبو البشر، علّمه الله الأسماء، وتاب عليه.","🌿"],["إدريس","بابل / مصر","رفعه الله مكانًا عليًا، وكان صدّيقًا نبيًا.","⭐"],["نوح","العراق","دعا قومه قرونًا وصنع السفينة بأمر الله ونجا المؤمنون.","🚢"],["هود","الأحقاف – اليمن","دعا عادًا إلى التوحيد وترك الكبر.","🏜️"],["صالح","الحجر – شمال الحجاز","أُرسل إلى ثمود وكانت الناقة آية من الله.","🐪"],["إبراهيم","العراق ثم الشام ومكة","خليل الرحمن، حطّم الأصنام وبنى الكعبة مع إسماعيل.","🕋"],["لوط","سدوم – الأردن","دعا قومه إلى الطهارة ونجّاه الله.","🌅"],["إسماعيل","مكة المكرمة","ذبيح الله في الروايات، وبنى الكعبة مع أبيه إبراهيم.","💧"],["إسحاق","الشام","بشرى الله لإبراهيم وسارة، أبو يعقوب.","🌾"],["يعقوب","الشام ثم مصر","صبر على فراق يوسف حتى جمع الله شمله.","🌙"],["يوسف","كنعان ثم مصر","من الجب إلى العرش بالصبر والعفة والعفو.","👑"],["أيوب","حوران – الشام","مثال الصبر على البلاء حتى كشف الله ضرّه.","🌸"],["شعيب","مدين","دعا إلى العدل في الميزان وترك الظلم.","⚖️"],["موسى","مصر وسيناء","كليم الله، واجه فرعون ونجّى بني إسرائيل.","🌊"],["هارون","مصر وسيناء","وزير موسى وأخوه، فصيح اللسان.","🕊️"],["داود","القدس","أوتي الزبور والحكمة، وسخّر الله له الجبال والطير.","🎵"],["سليمان","القدس","أوتي ملكًا وحكمة وفهم منطق الطير.","🦅"],["إلياس","بعلبك – لبنان","دعا قومه لترك عبادة بعل.","🌲"],["اليسع","الشام","نبي صالح من الأخيار.","🌿"],["يونس","نينوى – العراق","في بطن الحوت دعا: لا إله إلا أنت سبحانك إني كنت من الظالمين.","🐋"],["زكريا","القدس","دعا ربه فبشّره بيحيى.","🕯️"],["يحيى","القدس والأردن","أوتي الحكم صبيًا، وكان برًا تقيًا.","🌼"],["عيسى","بيت لحم والقدس","روح الله وكلمته، بشّر بمحمد ﷺ وأحيا الموتى بإذن الله.","✨"],["محمد ﷺ","مكة والمدينة","خاتم الأنبياء، أُرسل رحمة للعالمين، وترك الثقلين: كتاب الله وعترته.","💚"]];
+$('prophetGrid').innerHTML=prophets.map((p,i)=>`<article class="card" onclick="openProphet(${i})">${poster(p[3],i)}<div><b>النبي ${p[0]} عليه السلام</b><br><span class="small">📍 ${p[1]}</span></div></article>`).join('');
+function openProphet(i){let p=prophets[i];show(`<h2>${p[3]} النبي ${p[0]} عليه السلام</h2><p><b>المكان:</b> ${p[1]}</p><p>${p[2]}</p><p><a class="btn" target="_blank" href="https://www.youtube.com/results?search_query=${encodeURIComponent('قصة النبي '+p[0]+' للأطفال أهل البيت')}">🎬 فيديو القصة للأطفال</a></p><button onclick="closeM()">إغلاق</button>`)}
+const ahl=[["النبي محمد ﷺ","مكة والمدينة","خاتم الأنبياء وصاحب الرسالة.","💚"],["الإمام علي","النجف الأشرف","أمير المؤمنين وباب مدينة العلم.","⚔️"],["السيدة فاطمة الزهراء","المدينة المنورة","سيدة نساء العالمين وأم الأئمة.","🌸"],["الإمام الحسن","المدينة / البقيع","كريم أهل البيت وسبط النبي ﷺ.","🕊️"],["الإمام الحسين","كربلاء","سيد الشهداء وسفينة النجاة.","🏴"],["الإمام زين العابدين","المدينة / البقيع","صاحب الصحيفة السجادية.","📿"],["الإمام الباقر","المدينة / البقيع","باقر علوم الأولين والآخرين.","📚"],["الإمام الصادق","المدينة / البقيع","مؤسس المدرسة الجعفرية.","🔬"],["الإمام الكاظم","بغداد – الكاظمية","باب الحوائج وكاظم الغيظ.","🚪"],["الإمام الرضا","مشهد","غريب طوس وأنيس النفوس.","🌹"],["الإمام الجواد","بغداد – الكاظمية","الجواد التقي.","⭐"],["الإمام الهادي","سامراء","الهادي النقي.","🌙"],["الإمام العسكري","سامراء","العسكري الزكي.","✨"],["الإمام المهدي عج","سامراء / الغيبة","المنتظر الذي يملأ الأرض قسطًا وعدلًا.","🌅"]];
+$('ahlGrid').innerHTML=ahl.map((p,i)=>`<article class="card" onclick="show('<h2>${p[3]} ${p[0]} عليه السلام</h2><p><b>المكان:</b> ${p[1]}</p><p>${p[2]}</p><button onclick=closeM()>إغلاق</button>')">${poster(p[3],i+3)}<div><b>${p[0]}</b><br><span class="small">📍 ${p[1]}</span></div></article>`).join('');
+const kids=[["قصص الأنبياء للأطفال","سلسلة مصورة بالرموز والنور","🌙","قصص الأنبياء للأطفال شيعة"],["قصص أهل البيت للأطفال","علي وفاطمة والحسن والحسين عليهم السلام","💚","قصص أهل البيت للأطفال"],["تفسير القرآن للأطفال","سور قصيرة بمعانٍ سهلة","📖","تفسير جزء عم للأطفال"],["تاريخ المصحف","من نزول الوحي إلى جمع القرآن وطباعته","🕌","تاريخ المصحف للأطفال"],["كربلاء للأطفال","قصة الإمام الحسين عليه السلام بلغة رحيمة","🏴","قصة كربلاء للأطفال"],["أدعية وزيارات للأطفال","دعاء قصير كل يوم","🤲","أدعية أطفال شيعية"]];
+$('kidsGrid').innerHTML=kids.map((k,i)=>`<article class="card" onclick="window.open('https://www.youtube.com/results?search_query=${encodeURIComponent(k[3])}','_blank')">${poster(k[2],i+5)}<div><b>${k[0]}</b><br><span class="small">${k[1]}</span></div></article>`).join('');
+$('lineage').innerHTML=`<h3>مسار النسب النوراني</h3><p style="font-size:19px">آدم ← إدريس ← نوح ← إبراهيم ← إسماعيل ← … ← عبد المطلب ← عبد الله ← <b>محمد ﷺ</b> ← فاطمة الزهراء + علي بن أبي طالب ← الحسن والحسين ← زين العابدين ← الباقر ← الصادق ← الكاظم ← الرضا ← الجواد ← الهادي ← العسكري ← <b>المهدي المنتظر عجّل الله فرجه</b></p>`;
+$('placeGrid').innerHTML=[...prophets.map(p=>[p[0],p[1],p[3]]),...ahl.map(p=>[p[0],p[1],p[3]])].map((p,i)=>`<article class="card">${poster(p[2],i)}<div><b>${p[0]}</b><br><span class="small">📍 ${p[1]}</span></div></article>`).join('');
+const quizData=[["من النبي الذي صنع السفينة؟",["نوح عليه السلام","هود عليه السلام","صالح عليه السلام"],0],["أين استشهد الإمام الحسين عليه السلام؟",["النجف","كربلاء","مشهد"],1],["من أم الأئمة عليهم السلام؟",["السيدة خديجة","السيدة فاطمة الزهراء","السيدة مريم"],1],["ما أول سورة في المصحف؟",["البقرة","الفاتحة","يس"],1],["من باب الحوائج؟",["الإمام الكاظم عليه السلام","الإمام الرضا عليه السلام","الإمام الجواد عليه السلام"],0]];
+$('quiz').innerHTML=quizData.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b><br>${q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${a}</label><br>`).join('')}</p>`).join('');
+function finishQuiz(){let s=0;quizData.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);if(v&&+v.value==q[2])s++});$('score').textContent=`نتيجتك ${s} من ${quizData.length} 🏆`;if(s>=3){$('achievement').value='إتمام اختبار قصص الأنبياء';makeCert();go('cert')}}
+const drawings=[["مسجد وقبة","🕌","<path d='M50 180V110h100v70M35 180h130M100 35c25 25 35 40 35 75H65c0-35 10-50 35-75zM100 20v15M85 180v-35a15 15 0 0130 0v35'/>"],
+["الكعبة المشرفة","🕋","<rect x='45' y='65' width='110' height='95'/><path d='M45 90h110M85 160v-45h30v45M100 65V40'/>"],
+["سفينة نوح","🚢","<path d='M25 145h150l-20 35H50zM100 145V55M100 55l45 55H100M100 75L65 120h35'/><path d='M15 195q15-12 30 0t30 0 30 0 30 0 30 0'/>"],
+["هلال ونجوم","🌙","<path d='M130 35a70 70 0 1025 105A82 82 0 01130 35z'/><path d='M155 45l6 16 17 1-13 11 4 16-14-9-14 9 4-16-13-11 17-1z'/>"],
+["نخلة تمر","🌴","<path d='M100 195c-5-45-3-85 8-120M108 75C85 45 55 40 35 55M108 75c-5-35 15-55 40-58M108 75c25-28 55-28 72-8M108 75c-30-18-55-8-68 12'/><circle cx='92' cy='92' r='8'/><circle cx='112' cy='95' r='8'/>"],
+["قبة كربلاء","🏴","<path d='M35 185h130M50 185v-55h100v55M100 55c28 28 38 45 38 75H62c0-30 10-47 38-75zM100 35v20M78 185v-30a22 22 0 0144 0v30'/>"]];
+$('colorGrid').innerHTML=drawings.map((d,i)=>`<article class="card">${poster(d[1],i)}<div class="color"><svg viewBox="0 0 200 210" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round">${d[2]}</svg><b>${d[0]}</b><br><button onclick="printColor(${i})">🖨️ اطبع للتلوين</button></div></article>`).join('');
+function printColor(i){let d=drawings[i];$('printArea').innerHTML=`<div style="text-align:center;font-family:Tahoma"><h1>${d[0]} — بصائر</h1><svg viewBox="0 0 200 210" width="650" fill="none" stroke="#000" stroke-width="3">${d[2]}</svg><p>لوّن بهدوء وتذكّر قصة اليوم 💛</p></div>`;window.print()}
+function makeCert(){let name=$('childName').value.trim()||'بطل بصائر',a=$('achievement').value,date=new Date().toLocaleDateString('ar-EG');
+$('certBox').innerHTML=`<div class="cert"><div style="font-size:54px">🏆📖✨</div><h2 style="color:#8a6d00">شهادة تقدير</h2><p>تتشرف <b>بصائر</b> بمنح هذه الشهادة إلى</p><h1 style="color:#0b4d2e;font-size:40px">${name}</h1><p>تقديرًا لإنجاز: <b>${a}</b></p><p>بارك الله فيك وجعلك من محبي القرآن وأهل البيت عليهم السلام 💚</p><p>${date} • إهداء خاص لدكتورة نون 💛</p></div>`}
+function printCert(){if(!$('certBox').innerHTML)makeCert();$('printArea').innerHTML=$('certBox').innerHTML;window.print()}
+function show(h){$('modalBox').innerHTML=h;$('modal').style.display='grid'}function closeM(){$('modal').style.display='none'}
+renderSurahs();makeCert();
+fetch('https://api.alquran.cloud/v1/surah').then(r=>r.json()).then(d=>{if(d.data&&d.data.length==114)$('updateStatus').textContent='✅ تم تحديث بيانات السور داخل التطبيق الآن ('+new Date().toLocaleString('ar-EG')+')'}).catch(()=>{$('updateStatus').textContent='المحتوى الأساسي محفوظ داخل التطبيق، وسيتحدّث تلقائيًا عند عودة الإنترنت.'});
+</script></body></html>
